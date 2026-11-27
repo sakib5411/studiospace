@@ -1,8 +1,12 @@
 # StudioSpace
 
-**Live site:** https://studiospace.vercel.app *(replace with your deployed URL after hosting)*
-
 A peer-to-peer marketplace where creators discover, filter and book photography studios, sound stages, podcast rooms, music suites and art workshops by the hour — and hosts turn their creative spaces into income.
+
+## Submission Links
+
+- **Your client-side code GitHub repository:** https://github.com/YOUR_USERNAME/studiospace-client
+- **Your server-side code GitHub repository:** https://github.com/YOUR_USERNAME/studiospace-server
+- **Your live website link:** https://studiospace.vercel.app *(replace with your deployed URL after hosting)*
 
 ## Features
 
