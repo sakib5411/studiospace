@@ -50,3 +50,28 @@ Start the server first (`npm run dev` inside `studiospace-server`) and optionall
 | `tester@studiospace.app` | `Test123` |
 
 New accounts can be created at `/register`. Passwords must contain an uppercase letter, a lowercase letter and be at least 6 characters long.
+
+## Deployment
+
+```bash
+npm run build
+# Vercel: import this folder as a Next.js project (vercel.json included)
+```
+
+Set `NEXT_PUBLIC_API_URL` to the deployed server URL, plus `NEXT_PUBLIC_SITE_URL`,
+`NEXT_PUBLIC_IMGBB_API_KEY` and `NEXT_PUBLIC_GOOGLE_CLIENT_ID` in the Vercel dashboard.
+App Router handles direct loads of every route, so refreshing `/my-bookings` or
+`/studios/[id]` never results in a 404. Replace the live URL at the top of this file
+with your own deployment.
+
+## Pages
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Hero slider, featured studios, categories, booking workflow, host guarantee |
+| `/studios` | Searchable/filterable studio grid (filters stored in the URL) |
+| `/studios/[id]` | Gallery, amenities, host, live availability, reviews and booking modal |
+| `/login`, `/register` | Email/password and Google authentication |
+| `/add-studio`, `/studios/edit/[id]`, `/my-listings` | Host CRUD with imgbb upload |
+| `/my-bookings` | Reservations, cancellation and PDF invoices |
+| `/dashboard`, `/settings`, `/wishlist` | Private account areas |
