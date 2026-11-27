@@ -61,11 +61,28 @@ npm run build
 # Vercel: import this folder as a Next.js project (vercel.json included)
 ```
 
-Set `NEXT_PUBLIC_API_URL` to the deployed server URL, plus `NEXT_PUBLIC_SITE_URL`,
-`NEXT_PUBLIC_IMGBB_API_KEY` and `NEXT_PUBLIC_GOOGLE_CLIENT_ID` in the Vercel dashboard.
-App Router handles direct loads of every route, so refreshing `/my-bookings` or
-`/studios/[id]` never results in a 404. Replace the live URL at the top of this file
-with your own deployment.
+Two API modes are supported:
+
+- **Local development** — set `NEXT_PUBLIC_API_URL=http://localhost:5000` (the Express server).
+- **Vercel / production** — **do not set `NEXT_PUBLIC_API_URL`**. The app then uses its
+  own same-origin Next.js API routes (`/api/studios`, `/api/bookings`, …) backed directly
+  by MongoDB, so no separate server URL is required.
+
+Set these in the **Vercel dashboard → Settings → Environment Variables** and redeploy:
+
+| Variable | Value |
+| --- | --- |
+| `MONGODB_URI` | Your Atlas connection string (required by the serverless routes) |
+| `JWT_SECRET` | A long random secret (must match the Express server if both are used) |
+| `DB_NAME` | `studiospace` |
+| `NEXT_PUBLIC_SITE_URL` | Your Vercel URL |
+| `NEXT_PUBLIC_IMGBB_API_KEY` | imgbb key for image uploads |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Google OAuth client ID |
+
+`NEXT_PUBLIC_*` values are embedded at build time, so a **redeploy is required** after
+changing them. App Router handles direct loads of every route, so refreshing
+`/my-bookings` or `/studios/[id]` never results in a 404. Replace the live URL at
+the top of this file with your own deployment.
 
 ## Pages
 

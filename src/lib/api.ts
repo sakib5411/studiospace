@@ -1,4 +1,9 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+/**
+ * When NEXT_PUBLIC_API_URL is set (local development), requests go to the
+ * Express server. On Vercel it is empty, so requests use the same-origin
+ * Next.js API routes backed by MongoDB.
+ */
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "";
 
 export class ApiRequestError extends Error {
   status: number;
