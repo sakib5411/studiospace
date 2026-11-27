@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { CalendarDays, Clock, MapPin, XCircle } from "lucide-react";
+import { CalendarDays, Clock, Download, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import ConfirmModal from "@/components/ConfirmModal";
 import EmptyState from "@/components/EmptyState";
 import PrivateRoute from "@/components/PrivateRoute";
 import { api, errorMessage } from "@/lib/api";
+import { downloadBookingInvoice } from "@/lib/invoice";
 import type { Booking, BookingStatus } from "@/lib/types";
 import { calculateTotal, cn, formatCurrency, formatDate } from "@/lib/utils";
 
@@ -97,16 +98,28 @@ function BookingsContent() {
                     {formatCurrency(calculateTotal(booking.hourlyRate, booking.startTime, booking.endTime))}
                   </p>
                 </div>
-                {booking.status === "Pending" && (
-                  <button
-                    type="button"
-                    onClick={() => setTarget(booking)}
-                    className="btn px-3 py-2 text-xs text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
-                  >
-                    <XCircle className="h-3.5 w-3.5" />
-                    Cancel Booking
-                  </button>
-                )}
+                <div className="flex flex-wrap gap-2">
+                  {(booking.status === "Confirmed" || booking.status === "Completed") && (
+                    <button
+                      type="button"
+                      onClick={() => downloadBookingInvoice(booking)}
+                      className="btn-secondary px-3 py-2 text-xs"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Invoice PDF
+                    </button>
+                  )}
+                  {booking.status === "Pending" && (
+                    <button
+                      type="button"
+                      onClick={() => setTarget(booking)}
+                      className="btn px-3 py-2 text-xs text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
+                    >
+                      <XCircle className="h-3.5 w-3.5" />
+                      Cancel Booking
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           ))}
