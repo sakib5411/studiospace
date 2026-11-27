@@ -12,29 +12,46 @@ import {
   Clock,
   Loader2,
   MapPin,
+  MessageSquarePlus,
   ShieldCheck,
   Star,
   Users,
 } from "lucide-react";
+import { toast } from "sonner";
 import BookingModal from "@/components/BookingModal";
 import EmptyState from "@/components/EmptyState";
-import { api } from "@/lib/api";
+import { api, errorMessage } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
 import { CATEGORIES } from "@/lib/constants";
 import type { Studio } from "@/lib/types";
 import { cn, formatCurrency, getInitials } from "@/lib/utils";
 
-const reviews = [
-  { name: "Maya R.", text: "Exactly as described. Spotless space, fast wifi and the host was lovely.", rating: 5 },
-  { name: "Devon K.", text: "The lighting setup saved us hours. Would book again in a heartbeat.", rating: 5 },
-  { name: "Priya S.", text: "Easy check-in and a really smooth session. Highly recommend.", rating: 4 },
-];
+type Review = {
+  id: string;
+  userName: string;
+  userEmail: string;
+  rating: number;
+  comment: string;
+  createdAt?: string;
+};
+
+type Slot = { startTime: string; endTime: string; status: string };
+
+const today = new Date().toISOString().slice(0, 10);
 
 export default function StudioDetailsPage() {
   const params = useParams<{ id: string }>();
+  const { user } = useAuth();
   const [studio, setStudio] = useState<Studio | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeImage, setActiveImage] = useState(0);
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [slots, setSlots] = useState<Slot[]>([]);
+  const [availabilityDate, setAvailabilityDate] = useState(today);
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState("");
+  const [reviewing, setReviewing] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -52,6 +69,41 @@ export default function StudioDetailsPage() {
       active = false;
     };
   }, [params.id]);
+
+  function loadReviews() {
+    api<{ reviews: Review[] }>(`/api/studios/${params.id}/reviews`)
+      .then((data) => setReviews(data.reviews))
+      .catch(() => setReviews([]));
+  }
+
+  useEffect(() => {
+    loadReviews();
+  }, [params.id]);
+
+  useEffect(() => {
+    api<{ slots: Slot[] }>(`/api/studios/${params.id}/availability?date=${availabilityDate}`)
+      .then((data) => setSlots(data.slots))
+      .catch(() => setSlots([]));
+  }, [params.id, availabilityDate]);
+
+  async function submitReview(event: React.FormEvent) {
+    event.preventDefault();
+    if (!user) {
+      toast.error("Log in to leave a review.");
+      return;
+    }
+    setReviewing(true);
+    try {
+      await api(`/api/studios/${params.id}/reviews`, { method: "POST", body: { rating, comment } });
+      toast.success("Thanks for sharing your experience!");
+      setComment("");
+      loadReviews();
+    } catch (error) {
+      toast.error(errorMessage(error));
+    } finally {
+      setReviewing(false);
+    }
+  }
 
   if (loading) {
     return (
@@ -185,6 +237,37 @@ export default function StudioDetailsPage() {
           </div>
 
           <div className="card p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="heading-md">Availability</h2>
+              <input
+                type="date"
+                min={today}
+                value={availabilityDate}
+                onChange={(event) => setAvailabilityDate(event.target.value)}
+                aria-label="Check availability for date"
+                className="input w-auto py-2 text-xs"
+              />
+            </div>
+            {slots.length ? (
+              <p className="body-text mt-3 text-sm">
+                <span className="font-semibold text-slate-900 dark:text-white">{slots.length}</span> slot
+                {slots.length === 1 ? "" : "s"} already reserved on this date. Pick a different time
+                when booking.
+              </p>
+            ) : (
+              <p className="body-text mt-3 text-sm">No bookings yet — the whole day looks open.</p>
+            )}
+            <div className="mt-3 flex flex-wrap gap-2">
+              {slots.map((slot, index) => (
+                <span key={`${slot.startTime}-${index}`} className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  {slot.startTime} – {slot.endTime}
+                  <span className="ml-1 text-[10px] uppercase opacity-70">{slot.status}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="card p-6">
             <h2 className="heading-md">About this space</h2>
             <p className="body-text mt-3 text-sm">{studio.overview}</p>
           </div>
@@ -230,19 +313,48 @@ export default function StudioDetailsPage() {
             {studio.rating?.toFixed?.(1) || "New"} overall
           </span>
         </div>
-        <div className="grid gap-5 md:grid-cols-3">
-          {reviews.map((review) => (
-            <div key={review.name} className="card p-5">
-              <div className="flex gap-1 text-amber-400">
-                {Array.from({ length: review.rating }).map((_, index) => (
-                  <Star key={index} className="h-3.5 w-3.5 fill-current" />
-                ))}
+        {reviews.length ? (
+          <div className="grid gap-5 md:grid-cols-3">
+            {reviews.map((review) => (
+              <div key={review.id || review.createdAt || review.userEmail} className="card p-5">
+                <div className="flex gap-1 text-amber-400">
+                  {Array.from({ length: review.rating }).map((_, index) => (
+                    <Star key={index} className="h-3.5 w-3.5 fill-current" />
+                  ))}
+                </div>
+                <p className="body-text mt-3 text-sm">“{review.comment}”</p>
+                <p className="mt-4 text-xs font-bold text-slate-700 dark:text-slate-200">{review.userName}</p>
               </div>
-              <p className="body-text mt-3 text-sm">“{review.text}”</p>
-              <p className="mt-4 text-xs font-bold text-slate-700 dark:text-slate-200">{review.name}</p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <p className="body-text text-sm">No reviews yet. Be the first to share your experience.</p>
+        )}
+
+        <form onSubmit={submitReview} className="card mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-end">
+          <div className="sm:w-40">
+            <label htmlFor="review-rating" className="label">Your rating</label>
+            <select id="review-rating" value={rating} onChange={(event) => setRating(Number(event.target.value))} className="input">
+              {[5, 4, 3, 2, 1].map((value) => (
+                <option key={value} value={value}>{value} star{value === 1 ? "" : "s"}</option>
+              ))}
+            </select>
+          </div>
+          <div className="flex-1">
+            <label htmlFor="review-comment" className="label">Your review</label>
+            <input
+              id="review-comment"
+              value={comment}
+              onChange={(event) => setComment(event.target.value)}
+              placeholder="How was your session?"
+              className="input"
+            />
+          </div>
+          <button type="submit" disabled={reviewing} className="btn-primary self-start sm:self-auto">
+            {reviewing ? <Loader2 className="h-4 w-4 animate-spin" /> : <MessageSquarePlus className="h-4 w-4" />}
+            Post review
+          </button>
+        </form>
       </section>
 
       {bookingOpen && (
