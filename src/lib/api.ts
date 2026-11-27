@@ -9,7 +9,9 @@ export class ApiRequestError extends Error {
   }
 }
 
-type RequestOptions = RequestInit & { body?: BodyInit | Record<string, unknown> | null };
+type RequestOptions = Omit<RequestInit, "body"> & {
+  body?: BodyInit | Record<string, unknown> | null;
+};
 
 export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { body, headers, ...rest } = options;
