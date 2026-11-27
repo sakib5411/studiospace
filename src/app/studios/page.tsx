@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2, SlidersHorizontal } from "lucide-react";
 import StudioCard, { StudioCardSkeleton } from "@/components/StudioCard";
 import EmptyState from "@/components/EmptyState";
@@ -11,16 +11,30 @@ import type { Studio } from "@/lib/types";
 
 function ExploreContent() {
   const params = useSearchParams();
+  const router = useRouter();
   const [category, setCategory] = useState(params.get("category") || "All");
-  const [query, setQuery] = useState("");
-  const [maxPrice, setMaxPrice] = useState("");
-  const [sort, setSort] = useState("newest");
+  const [query, setQuery] = useState(params.get("q") || "");
+  const [maxPrice, setMaxPrice] = useState(params.get("maxPrice") || "");
+  const [sort, setSort] = useState(params.get("sort") || "newest");
   const [studios, setStudios] = useState<Studio[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     setCategory(params.get("category") || "All");
+    setQuery(params.get("q") || "");
+    setMaxPrice(params.get("maxPrice") || "");
+    setSort(params.get("sort") || "newest");
   }, [params]);
+
+  useEffect(() => {
+    const next = new URLSearchParams();
+    if (category !== "All") next.set("category", category);
+    if (query.trim()) next.set("q", query.trim());
+    if (maxPrice) next.set("maxPrice", maxPrice);
+    if (sort !== "newest") next.set("sort", sort);
+    const queryString = next.toString();
+    router.replace(queryString ? `/studios?${queryString}` : "/studios", { scroll: false });
+  }, [category, query, maxPrice, sort, router]);
 
   const load = useCallback(async () => {
     setLoading(true);
