@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Check, Eye, EyeOff, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 import AuthShell from "@/components/AuthShell";
@@ -11,9 +11,15 @@ import { errorMessage } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { cn, passwordIssues } from "@/lib/utils";
 
-export default function RegisterPage() {
+function RegisterForm() {
   const router = useRouter();
-  const { register } = useAuth();
+  const params = useSearchParams();
+  const redirectTo = params.get("redirect") || "/";
+  const { user, loading, register } = useAuth();
+
+  useEffect(() => {
+    if (!loading && user) router.replace(redirectTo);
+  }, [loading, user, router, redirectTo]);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -144,5 +150,15 @@ export default function RegisterPage() {
         </Link>
       </p>
     </>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <AuthShell title="Create your account" subtitle="Join StudioSpace and start booking or hosting creative spaces.">
+      <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />}>
+        <RegisterForm />
+      </Suspense>
+    </AuthShell>
   );
 }
