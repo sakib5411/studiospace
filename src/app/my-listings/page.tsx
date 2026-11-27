@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CalendarCheck, MapPin, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import ConfirmModal from "@/components/ConfirmModal";
+import HostBookings from "@/components/HostBookings";
 import EmptyState from "@/components/EmptyState";
 import PrivateRoute from "@/components/PrivateRoute";
 import { api, errorMessage } from "@/lib/api";
@@ -107,6 +108,8 @@ function ListingsContent() {
       ) : (
         <EmptyState variant="listings" />
       )}
+
+      <HostBookings />
 
       <ConfirmModal
         open={Boolean(target)}
