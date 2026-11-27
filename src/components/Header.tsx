@@ -11,6 +11,7 @@ import {
   LogOut,
   Menu,
   Plus,
+  Settings2,
   Store,
   X,
 } from "lucide-react";
@@ -34,6 +35,7 @@ const menuItems = [
   { href: "/my-listings", label: "My Studio Listings", icon: Store },
   { href: "/my-bookings", label: "My Bookings", icon: CalendarCheck },
   { href: "/wishlist", label: "Saved Studios", icon: Heart },
+  { href: "/settings", label: "Settings", icon: Settings2 },
 ];
 
 export default function Header() {
