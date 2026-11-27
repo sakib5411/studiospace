@@ -4,10 +4,9 @@ A peer-to-peer marketplace where creators discover, filter and book photography 
 
 ## Submission Links
 
-- **Your client-side code GitHub repository:** https://github.com/YOUR_USERNAME/studiospace-client
-- **Your server-side code GitHub repository:** https://github.com/YOUR_USERNAME/studiospace-server
-- **Your live website link:** https://studiospace.vercel.app *(replace with your deployed URL after hosting)*
-
+- **My client-side code GitHub repository:** https://github.com/sakib5411/studiospace
+- **My server-side code GitHub repository:** https://github.com/sakib5411/studiospace-server
+- **My live website link:** https://studiospace-tawny-two.vercel.app/
 ## Features
 
 - 🎬 **Dynamic studio discovery** — hero slider with 3 slides, `.limit(6)` featured studios from MongoDB, category cards and a filterable grid with search, price and sorting.
