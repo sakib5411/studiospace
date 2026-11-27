@@ -85,8 +85,8 @@ export const HERO_SLIDES = [
     title: "Turn your empty room into income.",
     description:
       "List your creative space in minutes, manage bookings in one place and get paid for the hours you already own.",
-    primary: { label: "Host Your Space", href: "/add-studio" },
-    secondary: { label: "Explore Studios", href: "/studios" },
+    primary: { label: "Explore Studios", href: "/studios" },
+    secondary: { label: "Host Your Space", href: "/add-studio" },
   },
 ] as const;
 

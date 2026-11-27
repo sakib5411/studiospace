@@ -19,5 +19,5 @@ export async function uploadImage(file: File): Promise<string> {
   if (!data?.success) {
     throw new Error(data?.error?.message || "Image upload failed. Please try again.");
   }
-  return data.data.image.url as string;
+  return (data?.data?.url || data?.data?.display_url || data?.data?.image?.url) as string;
 }

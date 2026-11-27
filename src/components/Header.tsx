@@ -170,7 +170,7 @@ export default function Header() {
                   Login
                 </Link>
                 <Link href="/register" className="btn-primary">
-                  Get Started
+                  Register
                 </Link>
               </div>
             ))}

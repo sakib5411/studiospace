@@ -105,7 +105,7 @@ function LoginForm() {
       <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-300">
         New to StudioSpace?{" "}
         <Link href="/register" className="font-bold text-brand-600 hover:underline dark:text-brand-400">
-          Create an account
+          Register here
         </Link>
       </p>
     </>
@@ -114,7 +114,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <AuthShell title="Welcome back" subtitle="Log in to manage your studios and bookings.">
+    <AuthShell title="User Login" subtitle="Log in to manage your studios and bookings.">
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />}>
         <LoginForm />
       </Suspense>

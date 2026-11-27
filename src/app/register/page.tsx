@@ -155,7 +155,7 @@ function RegisterForm() {
 
 export default function RegisterPage() {
   return (
-    <AuthShell title="Create your account" subtitle="Join StudioSpace and start booking or hosting creative spaces.">
+    <AuthShell title="User Registration" subtitle="Join StudioSpace and start booking or hosting creative spaces.">
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />}>
         <RegisterForm />
       </Suspense>
