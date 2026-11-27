@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Camera, Clapperboard, Headphones, Mic2, Palette, ShieldCheck, UserCheck, Wrench, Headset } from "lucide-react";
+import { ArrowRight, Camera, Clapperboard, Headphones, Mic2, Palette, ShieldCheck, UserCheck, Wrench, Headset, CircleHelp } from "lucide-react";
 import HomeHero from "@/components/HomeHero";
 import FeaturedStudios from "@/components/FeaturedStudios";
 import { CATEGORIES, GUARANTEES, HOW_STEPS } from "@/lib/constants";
@@ -125,6 +125,52 @@ export default function HomePage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section border-t border-slate-200 dark:border-slate-800">
+        <div className="container-page grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <span className="badge bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-400">
+              Good to know
+            </span>
+            <h2 className="heading-lg mt-3">Questions, answered</h2>
+            <p className="body-text mt-3 max-w-md">
+              Everything creators and hosts ask us before their first StudioSpace booking.
+            </p>
+            <CircleHelp className="mt-6 h-12 w-12 text-brand-100 dark:text-brand-900" />
+          </div>
+          <div className="space-y-3">
+            {[
+              {
+                q: "How does hourly booking work?",
+                a: "Pick a studio, choose a date and the exact hours you need. You see the full estimated total before you request the booking — no hidden fees.",
+              },
+              {
+                q: "Can I cancel a booking?",
+                a: "Yes. While a booking is Pending you can cancel it from My Bookings with one click and no penalty.",
+              },
+              {
+                q: "Do I need to own a studio to join?",
+                a: "Not at all. Browse and book as a creator, or list your own space as a host. You can do both with the same account.",
+              },
+              {
+                q: "How do hosts get paid?",
+                a: "Hosts set their own hourly rate and deposit. StudioSpace tracks each confirmed booking so payments and records stay transparent.",
+              },
+            ].map((item) => (
+              <details key={item.q} className="card group p-5">
+                <summary className="cursor-pointer list-none font-bold text-slate-900 marker:hidden dark:text-white">
+                  <span className="flex items-center justify-between gap-4">
+                    {item.q}
+                    <span className="text-brand-600 transition-transform group-open:rotate-45 dark:text-brand-400">+</span>
+                  </span>
+                </summary>
+                <p className="body-text mt-3 text-sm">{item.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
